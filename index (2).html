@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Zone Converter &amp; Time Difference Calculator – Free Online Tool</title>
+<meta name="description" content="Free time zone converter and time difference calculator. Convert time between cities, view live world clocks and compare time zones with automatic daylight saving time support.">
+<meta name="keywords" content="time zone converter, time difference calculator, world clock, time zone calculator, India time to New York time">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Time Zone Converter & Time Difference Calculator">
+<meta property="og:description" content="Convert time between cities, check live world clocks and compare time zones for free.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What is a time zone calculator?", "acceptedAnswer": {"@type": "Answer", "text": "A time zone calculator converts a date and time from one time zone to another and shows the current time difference between cities."}},
+    {"@type": "Question", "name": "Does this calculator handle daylight saving time?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It uses your browser's built-in time zone database, which applies daylight saving time rules automatically."}},
+    {"@type": "Question", "name": "Is this time zone calculator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, this tool is completely free to use and needs no sign-up."}}
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #0b1220;
+    --card: #141d30;
+    --card-2: #1b2740;
+    --border: #2a3857;
+    --text: #e8eefc;
+    --muted: #9fb0cf;
+    --accent: #3b9eff;
+    --accent-2: #22c55e;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 50% -200px, #1d2d52 0%, var(--bg) 60%);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { text-align: center; padding: 28px 12px 12px; }
+  header h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); margin: 0 0 8px; }
+  header p { color: var(--muted); margin: 0 auto; max-width: 680px; }
+  nav.top { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0 4px; }
+  nav.top a {
+    text-decoration: none; font-size: .9rem; padding: 6px 12px;
+    border: 1px solid var(--border); border-radius: 999px; color: var(--text);
+  }
+  section.card {
+    background: linear-gradient(180deg, var(--card), #111a2c);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-top: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  }
+  section.card h2 { margin: 0 0 6px; font-size: 1.3rem; }
+  section.card > p.lead { color: var(--muted); margin: 0 0 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .clock {
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; text-align: center;
+  }
+  .clock .city { font-weight: 600; color: var(--muted); font-size: .95rem; }
+  .clock .time { font-size: 1.9rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 4px 0; }
+  .clock .date { color: var(--muted); font-size: .9rem; }
+  label { display: block; font-weight: 600; font-size: .92rem; margin: 0 0 6px; }
+  select, input[type="date"], input[type="time"] {
+    width: 100%; padding: 11px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: #0e1628; color: var(--text);
+    font-size: 1rem; margin-bottom: 12px;
+  }
+  select:focus, input:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.primary {
+    background: var(--accent); color: #fff; border: 0; border-radius: 10px;
+    padding: 12px 20px; font-size: 1rem; font-weight: 600; cursor: pointer;
+  }
+  button.primary:hover { filter: brightness(1.08); }
+  button.ghost {
+    background: transparent; color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 14px; cursor: pointer; font-size: .95rem;
+  }
+  .result {
+    margin-top: 16px; padding: 16px; border-radius: 12px;
+    background: #0e2a1c; border: 1px solid #1f6b43; display: none;
+  }
+  .result.show { display: block; }
+  .result .big { font-size: 1.25rem; font-weight: 700; }
+  .result .sub { color: #b9f3d1; margin-top: 4px; }
+  .row-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+  .note { color: var(--muted); font-size: .88rem; margin-top: 10px; }
+  .ad-slot {
+    min-height: 90px; display: flex; align-items: center; justify-content: center;
+    border: 1px dashed var(--border); border-radius: 12px; color: var(--muted); font-size: .85rem;
+  }
+  details { border-bottom: 1px solid var(--border); padding: 12px 0; }
+  details:last-child { border-bottom: 0; }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; }
+  details p { color: var(--muted); margin: 8px 0 0; }
+  footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 32px; }
+  footer nav a { margin: 0 8px; }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #22c55e; color: #05210f; padding: 10px 16px; border-radius: 10px;
+    font-weight: 600; opacity: 0; transition: opacity .25s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 480px) {
+    .wrap { padding: 16px 12px 36px; }
+    .clock .time { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>🌍 Time Zone Converter &amp; Time Difference Calculator</h1>
+    <p>Convert time between cities, check live world clocks and compare time differences instantly. Free, fast and works on mobile.</p>
+    <nav class="top" aria-label="Page sections">
+      <a href="#world-clock">World Clock</a>
+      <a href="#converter">Converter</a>
+      <a href="#difference">Time Difference</a>
+      <a href="#faq">FAQ</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+  </header>
+
+  <!-- Live World Clock -->
+  <section class="card" id="world-clock" aria-labelledby="wc-title">
+    <h2 id="wc-title">🕒 Live World Clock</h2>
+    <p class="lead">Current local time in major cities. Updates every second.</p>
+    <div class="grid-3" id="clockGrid"></div>
+  </section>
+
+  <!-- Converter -->
+  <section class="card" id="converter" aria-labelledby="conv-title">
+    <h2 id="conv-title">🔄 Time Zone Converter</h2>
+    <p class="lead">Pick a date and time in one city and see what it is in another city.</p>
+    <div class="grid-2">
+      <div>
+        <label for="fromTz">From time zone</label>
+        <select id="fromTz"></select>
+      </div>
+      <div>
+        <label for="toTz">To time zone</label>
+        <select id="toTz"></select>
+      </div>
+      <div>
+        <label for="convDate">Date</label>
+        <input type="date" id="convDate">
+      </div>
+      <div>
+        <label for="convTime">Time</label>
+        <input type="time" id="convTime">
+      </div>
+    </div>
+    <div class="row-actions">
+      <button class="primary" id="convertBtn">Convert Time</button>
+      <button class="ghost" id="swapBtn" type="button">⇅ Swap cities</button>
+      <button class="ghost" id="nowBtn" type="button">Use current time</button>
+    </div>
+    <div class="result" id="convResult" role="status" aria-live="polite"></div>
+    <div class="row-actions">
+      <button class="ghost" id="copyBtn" type="button" style="display:none">📋 Copy result</button>
+    </div>
+  </section>
+
+  <!-- Time Difference -->
+  <section class="card" id="difference" aria-labelledby="diff-title">
+    <h2 id="diff-title">⏱️ Time Difference Between Two Cities</h2>
+    <p class="lead">See how many hours and minutes separate two cities right now, including daylight saving time.</p>
+    <div class="grid-2">
+      <div>
+        <label for="diffTz1">City 1</label>
+        <select id="diffTz1"></select>
+      </div>
+      <div>
+        <label for="diffTz2">City 2</label>
+        <select id="diffTz2"></select>
+      </div>
+    </div>
+    <div class="row-actions">
+      <button class="primary" id="diffBtn">Calculate Difference</button>
+    </div>
+    <div class="result" id="diffResult" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- Ad slot: paste your AdSense / ad code here after approval -->
+  <div class="ad-slot" style="margin-top:20px" aria-label="Advertisement">Advertisement space</div>
+
+  <!-- About -->
+  <section class="card" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">ℹ️ About This Time Zone Calculator</h2>
+    <p class="lead">A simple, private and free tool for anyone working across time zones.</p>
+    <p>This free online time zone calculator helps you convert a date and time between cities and countries. It also shows live world clocks and calculates the time difference between any two cities.</p>
+    <p>It is useful for remote workers, freelancers, students, travellers, international businesses and anyone who communicates across different time zones. The calculator uses your browser's built-in international time zone data, so offsets and daylight saving time changes are handled automatically.</p>
+    <p><strong>Common uses:</strong> scheduling international meetings, planning calls with clients abroad, checking business hours in other countries, booking flights and planning online events.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="card" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">❓ Frequently Asked Questions</h2>
+    <details open>
+      <summary>What is a time zone calculator?</summary>
+      <p>A time zone calculator converts a selected date and time from one time zone to another. It can also compare the current time between different cities.</p>
+    </details>
+    <details>
+      <summary>How do I calculate the time difference between two cities?</summary>
+      <p>Select two cities in the Time Difference section and click Calculate Difference. The tool compares their current UTC offsets and tells you how far ahead or behind one city is.</p>
+    </details>
+    <details>
+      <summary>Does this calculator handle daylight saving time?</summary>
+      <p>Yes. It uses your browser's built-in time zone database, which applies daylight saving time rules where they apply.</p>
+    </details>
+    <details>
+      <summary>What is the time difference between India and New York?</summary>
+      <p>India Standard Time (IST) is UTC+5:30. New York is UTC-5 in winter and UTC-4 in summer, so India is usually 9.5 or 10.5 hours ahead. Use the tool above for the exact current difference.</p>
+    </details>
+    <details>
+      <summary>Is this time zone calculator free?</summary>
+      <p>Yes. This online time zone calculator is free to use, and no sign-up is required.</p>
+    </details>
+  </section>
+
+  <!-- Privacy -->
+  <section class="card" id="privacy" aria-labelledby="priv-title">
+    <h2 id="priv-title">🔒 Privacy Policy</h2>
+    <p>This tool runs entirely in your browser. The times and cities you enter are not sent to our servers and are not stored. We may use cookies and third-party advertising services (such as Google AdSense) to show ads and understand site traffic. Those services may use cookies according to their own policies. You can control cookies in your browser settings.</p>
+    <p>By using this site, you agree to this policy. For questions, contact us at <a href="mailto:your-email@example.com">your-email@example.com</a>.</p>
+    <p class="note">Last updated: December 30, 2026</p>
+  </section>
+
+  <footer>
+    <nav aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="#privacy">Privacy</a>
+      <a href="mailto:your-email@example.com">Contact</a>
+    </nav>
+    <p>© 2026 Time Zone Calculator — Free Online Tool</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+(function () {
+  // ----- City list (label, IANA time zone) -----
+  const CITIES = [
+    ["Kolkata, India (IST)", "Asia/Kolkata"],
+    ["New York, USA (ET)", "America/New_York"],
+    ["Los Angeles, USA (PT)", "America/Los_Angeles"],
+    ["Chicago, USA (CT)", "America/Chicago"],
+    ["Toronto, Canada (ET)", "America/Toronto"],
+    ["Mexico City, Mexico", "America/Mexico_City"],
+    ["São Paulo, Brazil", "America/Sao_Paulo"],
+    ["London, UK (GMT/BST)", "Europe/London"],
+    ["Paris, France (CET)", "Europe/Paris"],
+    ["Berlin, Germany (CET)", "Europe/Berlin"],
+    ["Moscow, Russia", "Europe/Moscow"],
+    ["Dubai, UAE (GST)", "Asia/Dubai"],
+    ["Karachi, Pakistan (PKT)", "Asia/Karachi"],
+    ["Dhaka, Bangladesh (BST)", "Asia/Dhaka"],
+    ["Kathmandu, Nepal (NPT)", "Asia/Kathmandu"],
+    ["Bangkok, Thailand", "Asia/Bangkok"],
+    ["Singapore (SGT)", "Asia/Singapore"],
+    ["Hong Kong (HKT)", "Asia/Hong_Kong"],
+    ["Beijing, China (CST)", "Asia/Shanghai"],
+    ["Tokyo, Japan (JST)", "Asia/Tokyo"],
+    ["Sydney, Australia (AEST)", "Australia/Sydney"],
+    ["Auckland, New Zealand", "Pacific/Auckland"],
+    ["Johannesburg, South Africa", "Africa/Johannesburg"],
+    ["Cairo, Egypt", "Africa/Cairo"],
+    ["Honolulu, USA (HST)", "Pacific/Honolulu"]
+  ];
+
+  const $ = (id) => document.getElementById(id);
+
+  function fillSelect(sel, defaultTz) {
+    CITIES.forEach(([label, tz]) => {
+      const o = document.createElement("option");
+      o.value = tz; o.textContent = label;
+      if (tz === defaultTz) o.selected = true;
+      sel.appendChild(o);
+    });
+  }
+
+  // ----- Time helpers -----
+  // Offset (in minutes) of a time zone at a given instant, e.g. IST = 330
+  function offsetMinutes(tz, date) {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit"
+    }).formatToParts(date);
+    const p = {};
+    parts.forEach(x => { p[x.type] = x.value; });
+    const asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+    const base = date.getTime() - date.getMilliseconds();
+    return Math.round((asUTC - base) / 60000);
+  }
+
+  // Convert a wall-clock time in a given zone to a real UTC timestamp (ms)
+  function wallToUTC(y, mo, d, h, mi, tz) {
+    const guess = Date.UTC(y, mo - 1, d, h, mi);
+    const off1 = offsetMinutes(tz, new Date(guess));
+    let utc = guess - off1 * 60000;
+    const off2 = offsetMinutes(tz, new Date(utc));
+    if (off2 !== off1) utc = guess - off2 * 60000;
+    return utc;
+  }
+
+  function fmtLong(date, tz) {
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, weekday: "short", day: "2-digit", month: "short", year: "numeric",
+      hour: "2-digit", minute: "2-digit", timeZoneName: "short"
+    }).format(date);
+  }
+
+  function fmtTime(date, tz) {
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+    }).format(date);
+  }
+
+  function fmtDate(date, tz) {
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, weekday: "short", month: "short", day: "2-digit", year: "numeric"
+    }).format(date);
+  }
+
+  function cityLabel(tz) {
+    const f = CITIES.find(c => c[1] === tz);
+    return f ? f[0] : tz;
+  }
+
+  function hm(minutes) {
+    const abs = Math.abs(minutes);
+    const h = Math.floor(abs / 60), m = abs % 60;
+    return m ? `${h}h ${m}m` : `${h}h`;
+  }
+
+  function todayISO(tz) {
+    const p = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" })
+      .formatToParts(new Date()).forEach(x => p[x.type] = x.value);
+    return `${p.year}-${p.month}-${p.day}`;
+  }
+
+  function nowHM(tz) {
+    const p = {};
+    new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date()).forEach(x => p[x.type] = x.value);
+    return `${p.hour}:${p.minute}`;
+  }
+
+  // ----- Live world clock -----
+  const CLOCK_ZONES = ["Asia/Kolkata", "America/New_York", "Europe/London", "Asia/Dubai", "Asia/Singapore", "Australia/Sydney"];
+  function buildClocks() {
+    const grid = $("clockGrid");
+    grid.innerHTML = "";
+    CLOCK_ZONES.forEach(tz => {
+      const div = document.createElement("div");
+      div.className = "clock";
+      div.innerHTML = `<div class="city"></div><div class="time"></div><div class="date"></div>`;
+      div.querySelector(".city").textContent = cityLabel(tz);
+      div.dataset.tz = tz;
+      grid.appendChild(div);
+    });
+    tickClocks();
+  }
+  function tickClocks() {
+    const now = new Date();
+    document.querySelectorAll("#clockGrid .clock").forEach(div => {
+      const tz = div.dataset.tz;
+      div.querySelector(".time").textContent = fmtTime(now, tz);
+      div.querySelector(".date").textContent = fmtDate(now, tz);
+    });
+  }
+
+  // ----- Setup selects -----
+  fillSelect($("fromTz"), "Asia/Kolkata");
+  fillSelect($("toTz"), "America/New_York");
+  fillSelect($("diffTz1"), "Asia/Kolkata");
+  fillSelect($("diffTz2"), "America/New_York");
+
+  function setNow() {
+    const tz = $("fromTz").value;
+    $("convDate").value = todayISO(tz);
+    $("convTime").value = nowHM(tz);
+  }
+
+  // ----- Converter -----
+  let lastResultText = "";
+  function convert() {
+    const from = $("fromTz").value, to = $("toTz").value;
+    const d = $("convDate").value, t = $("convTime").value;
+    const box = $("convResult");
+    if (!d || !t) {
+      box.className = "result show";
+      box.innerHTML = `<div class="sub">Please select both a date and a time.</div>`;
+      $("copyBtn").style.display = "none";
+      return;
+    }
+    const [y, mo, day] = d.split("-").map(Number);
+    const [h, mi] = t.split(":").map(Number);
+    const utc = wallToUTC(y, mo, day, h, mi, from);
+    const when = new Date(utc);
+
+    const srcText = fmtLong(when, from);
+    const dstText = fmtLong(when, to);
+    const diff = offsetMinutes(to, when) - offsetMinutes(from, when);
+    let rel = diff === 0 ? "Both cities are on the same time." :
+      `${cityLabel(to)} is ${hm(diff)} ${diff > 0 ? "ahead of" : "behind"} ${cityLabel(from)}.`;
+
+    lastResultText = `${srcText} in ${cityLabel(from)} = ${dstText} in ${cityLabel(to)}.`;
+    box.className = "result show";
+    box.innerHTML = `
+      <div class="big">${dstText}</div>
+      <div class="sub">${srcText} in ${cityLabel(from)} is the same moment as the time above in ${cityLabel(to)}.</div>
+      <div class="sub">${rel}</div>`;
+    $("copyBtn").style.display = "inline-block";
+  }
+
+  // ----- Difference -----
+  function difference() {
+    const a = $("diffTz1").value, b = $("diffTz2").value;
+    const now = new Date();
+    const diff = offsetMinutes(b, now) - offsetMinutes(a, now);
+    const box = $("diffResult");
+    let msg;
+    if (diff === 0) msg = "Both cities are currently on the same time.";
+    else msg = `${cityLabel(b)} is ${hm(diff)} ${diff > 0 ? "ahead of" : "behind"} ${cityLabel(a)}.`;
+    box.className = "result show";
+    box.innerHTML = `
+      <div class="big">${msg}</div>
+      <div class="sub">${cityLabel(a)} now: ${fmtLong(now, a)}</div>
+      <div class="sub">${cityLabel(b)} now: ${fmtLong(now, b)}</div>`;
+  }
+
+  // ----- Events -----
+  $("convertBtn").addEventListener("click", convert);
+  $("diffBtn").addEventListener("click", difference);
+  $("nowBtn").addEventListener("click", () => { setNow(); convert(); });
+  $("swapBtn").addEventListener("click", () => {
+    const f = $("fromTz"), t = $("toTz");
+    const tmp = f.value; f.value = t.value; t.value = tmp;
+    convert();
+  });
+  $("copyBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(lastResultText);
+      const toast = $("toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1500);
+    } catch (e) { /* clipboard not available */ }
+  });
+
+  // Initial state
+  setNow();
+  convert();
+  buildClocks();
+  setInterval(tickClocks, 1000);
+})();
+</script>
+</body>
+</html>
